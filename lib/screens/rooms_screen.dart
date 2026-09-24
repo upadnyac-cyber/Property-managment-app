@@ -245,6 +245,7 @@ class _RoomCard extends StatelessWidget {
                   tooltip: room.isSplit ? 'Merge room' : 'Split room',
                   icon: Icon(room.isSplit ? Icons.merge : Icons.call_split),
                   onPressed: () => provider.splitRoom(room.id),
+                // fire-and-forget; Firestore stream updates UI
                 ),
               ],
             ),

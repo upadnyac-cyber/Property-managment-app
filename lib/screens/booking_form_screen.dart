@@ -36,10 +36,10 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final provider = context.read<AppProvider>();
-    final booking = provider.createBooking(
+    final booking = await provider.createBooking(
       roomId: widget.room.id,
       guestName: _nameCtrl.text.trim(),
       guestPhone: _phoneCtrl.text.trim(),
@@ -47,6 +47,7 @@ class _BookingFormScreenState extends State<BookingFormScreen> {
       checkOut: widget.checkOut,
       splitPart: widget.splitPart,
     );
+    if (!mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => BookingDetailScreen(bookingId: booking.id)),

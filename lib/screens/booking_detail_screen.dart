@@ -62,9 +62,11 @@ class BookingDetailScreen extends StatelessWidget {
                               onPressed: () => Navigator.pop(ctx),
                               child: const Text('Cancel')),
                           TextButton(
-                            onPressed: () {
-                              provider.checkOut(bookingId);
+                            onPressed: () async {
+                              await provider.checkOut(bookingId);
+                              if (!ctx.mounted) return;
                               Navigator.pop(ctx);
+                              if (!context.mounted) return;
                               Navigator.pop(context);
                             },
                             child: const Text('Check Out'),
